@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Administrator Wallet</title>
+</head>
+<body>
+
+<h2>Create Wallet</h2>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="createWallet()">Create</button>
+
+<script>
+async function createWallet() {
+    const res = await fetch("http://localhost:3000/create-wallet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+        })
+    });
+
+    const data = await res.json();
+    alert("Wallet ID: " + data.walletId);
+}
+</script>
+
+</body>
+</html>
